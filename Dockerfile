@@ -1,35 +1,24 @@
-# Use official PHP image with Apache
-FROM php:8.2-apache
+FROM php:8.0-apache
 
-# Set working directory
-WORKDIR /var/www/html
+# Install mysqli extension and other dependencies
+RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    git \
-    curl \
-    libpng-dev \
-    libonig-dev \
-    libxml2-dev \
-    zip \
-    unzip \
-    libzip-dev \
-    && rm -rf /var/lib/apt/lists/*
+# Update the apache configuration to use the correct directory
+RUN sed -i 's/\/var\/www\/html/\/var\/www\/html/g' /etc/apache2/sites-available/000-default.conf
 
-# Install PHP extensions
-RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip
-
-# Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-
-# Enable Apache rewrite module
+# Enable mod_rewrite for Apache
 RUN a2enmod rewrite
 
-# Copy existing application directory contents
-COPY . .
+# Set the working directory
+WORKDIR /var/www/html
 
-# Set permissions
-RUN chown -R www-data:www-data /var/www/html
+RUN mkdir -p /var/www/html/uploads && \
+    chown -R www-data:www-data /var/www/html/uploads && \
+    chmod -R 775 /var/www/html/uploads
+# Set upload directory permissions
 
 # Expose port 80
 EXPOSE 80
+
+# Update controller to use absolute paths instead of relative
+CMD ["apache2-foreground"]

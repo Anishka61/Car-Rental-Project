@@ -3,7 +3,7 @@ $car_slug = 'harrierev';
 $page_title = 'Harrierev' . ' - tata - CaroCrate';
 $additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/tata.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/tata.js'];
-include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
+include __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- Original content from harrierev.html -->
@@ -42,4 +42,4 @@ include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
         </div>
     </div>
     <!-- Footer will be loaded here -->
-<?php include('/home/baby/workflow/projects/car_node/php_project/includes/footer.php'); ?>
+<?php include(__DIR__ . '/../includes/footer.php'); ?>

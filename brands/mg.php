@@ -3,16 +3,11 @@ $brand_slug = 'mg';
 $page_title = ucfirst('mg') . ' - CaroCrate';
 $additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/mg.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/mg.js', '/js/filter.js'];
-include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
+include __DIR__ . '/../includes/header.php';
 ?>
-// Don't display the main title in header.php for brand pages
-$hide_main_title = true;
 
 <!-- Original content from mg.html -->
     <div class="brand-container">
-        <div class="brand-header">
-            <h1>MG</h1>
-        </div>
         
         <!-- Original brand content will go here -->
         <div id="brand-content">
@@ -108,4 +103,4 @@ $hide_main_title = true;
     </div>
 
     <!-- Footer will be loaded here -->
-<?php include('/home/baby/workflow/projects/car_node/php_project/includes/footer.php'); ?>
+<?php include(__DIR__ . '/../includes/footer.php'); ?>

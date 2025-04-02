@@ -59,18 +59,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $contact = $_POST['contact'] ?? '';
         $description = $_POST['description'] ?? '';
         $features = $_POST['features'] ?? [];
-        
+        $engine = $_POST['engine'] ?? '';
+        $transmission = $_POST['transmission'] ?? '';
+        $fuel_type = $_POST['fuel_type'] ?? '';
+        $color = $_POST['color'] ?? '';
+        $seats = $_POST['seats'] ?? '';
+
+
+
         // Basic validation
         if (empty($make) || empty($model) || empty($year) || empty($mileage) || empty($price) || empty($contact)) {
             $_SESSION['sell_error'] = 'Please fill in all required fields';
             header('Location: /sell.php');
             exit;
         }
-        
-        // Create car listing
+        try{
         $car_listing_model = new CarListingModel();
-        $listing_id = $car_listing_model->create($user_id, $make, $model, $year, $mileage, $price, $contact, $description);
-        
+        $listing_id = $car_listing_model->create($user_id, $make, $model, $year, $mileage, $price, $contact, $description, $engine, $transmission, $fuel_type, $color, $seats);
+    } catch (Exception $e) {
+    error_log($e->getMessage());
+    echo "Error: " . $e->getMessage();
+    exit;
+    }
+
+// At the start of your upload script
+$upload_dir = dirname(__DIR__) . '/uploads';
+if (!is_dir($upload_dir)) {
+    mkdir($upload_dir, 0755, true);
+}
         if ($listing_id) {
             // Add features if provided
             if (!empty($features) && is_array($features)) {
@@ -81,14 +97,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             // Handle image uploads
             if (!empty($_FILES['images']['name'][0])) {
-                $upload_dir = '../uploads/';
-                
-                // Create upload directory if it doesn't exist
-                if (!file_exists($upload_dir)) {
-                    mkdir($upload_dir, 0777, true);
-                }
-                
-                // Process each uploaded image
                 $uploaded_images = [];
                 $allowed_types = ['image/jpeg', 'image/png', 'image/jpg'];
                 $max_size = 5 * 1024 * 1024; // 5MB
@@ -108,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $file_name_parts = explode('.', $file_name);
                     $file_ext = strtolower(end($file_name_parts));
                     $new_file_name = 'car_' . $listing_id . '_' . uniqid() . '.' . $file_ext;
-                    $upload_path = $upload_dir . $new_file_name;
+                    $upload_path = $upload_dir . "/" . $new_file_name;
                     
                     // Upload the file
                     if (move_uploaded_file($file_tmp, $upload_path)) {
@@ -125,7 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['sell_success'] = 'Your car has been listed successfully!';
             header('Location: /sell.php?success=1');
             exit;
-        } else {
+        } else{
             $_SESSION['sell_error'] = 'Failed to create car listing';
             header('Location: /sell.php');
             exit;
@@ -241,7 +249,12 @@ if ($action === 'list') {
             'contact' => $listing['contact'],
             'description' => $listing['description'],
             'features' => $car_listing_model->getFeatures($id),
-            'images' => $car_listing_model->getImages($id)
+            'images' => $car_listing_model->getImages($id),
+            'engine' => $listing['engine'],
+            'transmission' => $listing['transmission'],
+            'fuel_type' => $listing['fuel_type'],
+            'color' => $listing['color'],
+            'seats' => $listing['seats']
         ];
         
                

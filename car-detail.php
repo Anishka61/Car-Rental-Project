@@ -104,10 +104,10 @@ async function loadCarDetails(carId, isUserListing) {
             { name: 'Year', value: car.year },
             { name: 'Mileage', value: isUserListing ? `${car.mileage} km` : `${car.mileage} kmpl` },
             { name: 'Transmission', value: car.transmission },
-            { name: 'Fuel Type', value: car.fuelType },
+            { name: 'Fuel Type', value: car.fuel_type },
             { name: 'Engine', value: car.engine },
             { name: 'Color', value: car.color },
-            { name: 'Seating Capacity', value: car.seatingCapacity ? `${car.seatingCapacity} People` : '' }
+            { name: 'Seating Capacity', value: car.seats }
         ].filter(spec => spec.value); // Only show specs with values
         
         specsHTML = '<ul class="spec-list">';
@@ -121,35 +121,7 @@ async function loadCarDetails(carId, isUserListing) {
         });
         specsHTML += '</ul>';
         
-        // Contact info for user listings
-        let contactHTML = '';
-        if (isUserListing && car.contact) {
-            contactHTML = `
-                <div class="seller-contact">
-                    <h3>Contact Seller</h3>
-                    <p><i class="fas fa-phone"></i> ${car.contact}</p>
-                    <button onclick="window.location.href='mailto:${car.contact}?subject=Inquiry about ${car.make} ${car.model}'">
-                        <i class="fas fa-envelope"></i> Email Seller
-                    </button>
-                </div>
-            `;
-        } else {
-            contactHTML = `
-                <div class="car-detail-contact">
-                    <h3>Interested in this car?</h3>
-                    <p>Fill the form below and we'll get back to you shortly.</p>
-                    
-                    <form class="contact-form" id="contact-form">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                        <input type="email" name="email" placeholder="Your Email" required>
-                        <input type="tel" name="phone" placeholder="Your Phone Number" required>
-                        <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
-                        <button type="submit">Send Inquiry</button>
-                    </form>
-                </div>
-            `;
-        }
-        
+               
         contentDiv.innerHTML = `
             <div class="car-detail-header">
                 <div class="car-detail-title">
@@ -179,7 +151,6 @@ async function loadCarDetails(carId, isUserListing) {
                         ${specsHTML}
                     </div>
                     
-                    ${contactHTML}
                 </div>
             </div>
         `;

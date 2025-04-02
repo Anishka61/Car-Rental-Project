@@ -1,25 +1,25 @@
 <?php
 $car_slug = 'toyota';
 $page_title = 'Toyota' . ' - CaroCrate';
-$additional_css = ['/assets/css/custom.css'];
+$additional_css = ['/css/custom.css'];
 $additional_js = [];
 
-// Try to determine the brand from the car name
+/ Try to determine the brand from the car name
 $brand = '';
 if (strpos('toyota', '-') !== false) {
     $brand = substr('toyota', 0, strpos('toyota', '-'));
 }
 
 if (!empty($brand)) {
-    $additional_css[] = '/assets/css/brands/' . $brand . '.css';
+    $additional_css[] = '/css/brands/' . $brand . '.css';
     $additional_js[] = '/assets/js/brands/' . $brand . '.js';
 }
 
-include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
+include __DIR__ . '/../includes/header.php';
 
-// Include the car view
-if(file_exists('/home/baby/workflow/projects/car_node/php_project/views/cars/toyota.php')) {
-    include '/home/baby/workflow/projects/car_node/php_project/views/cars/toyota.php';
+/ Include the car view
+if(file_exists(__DIR__ . '/../views/cars/toyota.php')) {
+    include __DIR__ . '/../views/cars/toyota.php';
 } else {
     echo '<div class="container" style="margin-top: 100px; padding: 20px;">
         <div class="alert alert-warning">
@@ -30,5 +30,5 @@ if(file_exists('/home/baby/workflow/projects/car_node/php_project/views/cars/toy
     </div>';
 }
 
-include '/home/baby/workflow/projects/car_node/php_project/includes/footer.php';
+include __DIR__ . '/../includes/footer.php';
 ?>

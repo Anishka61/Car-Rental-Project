@@ -11,6 +11,9 @@ body {
     color: #333;
     line-height: 1.6;
 }
+.brand-container{
+    margin-top:100px;
+}
 
 /* Brand Header */
 .brand-header {

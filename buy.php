@@ -2,7 +2,7 @@
 
 $page_title = 'Buy Used Cars - CaroCrate';
 $additional_css = ['/css/buying.css', '/css/custom.css'];
-$additional_js = ["/js/auth.js", '/js/buy.js' ];
+$additional_js = ["/assets/js/auth.js", '/assets/js/buy.js' ];
 
 include 'includes/header.php';
 ?>
@@ -101,7 +101,7 @@ include 'includes/header.php';
             <div id="modal-specifications"></div>
             <div id="modal-actions" class="modal-actions">
                 <a href="#" id="view-details-btn" class="btn primary-btn">View Full Details</a>
-                <a href="#" id="contact-seller-btn" class="btn secondary-btn">Contact Seller</a>
+                <a href="#" id="contact-seller-btn" disabled class="btn secondary-btn">Contact Seller</a>
             </div>
         </div>
     </div>

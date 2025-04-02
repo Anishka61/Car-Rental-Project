@@ -3,7 +3,7 @@ $car_slug = 'magnite';
 $page_title = 'Magnite' . ' - nissan - CaroCrate';
 $additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/nissan.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/nissan.js'];
-include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
+include __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- Original content from magnite.html -->
@@ -42,4 +42,4 @@ include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
         </div>
     </div>
     <!-- Footer will be loaded here -->
-<?php include('/home/baby/workflow/projects/car_node/php_project/includes/footer.php'); ?>
+<?php include(__DIR__ . '/../includes/footer.php'); ?>

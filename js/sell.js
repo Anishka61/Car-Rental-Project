@@ -43,6 +43,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const contact = document.getElementById('contact').value;
     const description = document.getElementById('description').value;
     const carImages = document.getElementById('carImage').files;
+    const engine = document.getElementById('engine').value;
+    const transmission = document.getElementById('transmission').value;
+    const fuelType = document.getElementById('fuel_type').value;
+    const color = document.getElementById('color').value;
+    const seats = document.getElementById('seats').value;
     const features = Array.from(document.querySelectorAll('input[name="features"]:checked')).map(el => el.value);
 
     // Create FormData object to send files
@@ -54,6 +59,12 @@ document.addEventListener('DOMContentLoaded', function() {
     formData.append('price', price);
     formData.append('contact', contact);
     formData.append('description', description);
+    formData.append('engine', engine);
+    formData.append('transmission', transmission);
+    formData.append('fuel_type', fuelType);
+    formData.append('color', color);
+    formData.append('seats', seats);
+
 
     // Add features
     features.forEach(feature => {

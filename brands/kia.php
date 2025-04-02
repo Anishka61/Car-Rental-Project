@@ -3,16 +3,11 @@ $brand_slug = 'kia';
 $page_title = ucfirst('kia') . ' - CaroCrate';
 $additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/kia.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/kia.js', '/js/filter.js'];
-include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
+include __DIR__ . '/../includes/header.php';
 ?>
-// Don't display the main title in header.php for brand pages
-$hide_main_title = true;
 
 <!-- Original content from kia.html -->
     <div class="brand-container">
-        <div class="brand-header">
-            <h1>Kia</h1>
-        </div>
         
         <!-- Original brand content will go here -->
         <div id="brand-content">
@@ -108,4 +103,4 @@ $hide_main_title = true;
     </div>
 
     <!-- Footer will be loaded here -->
-<?php include('/home/baby/workflow/projects/car_node/php_project/includes/footer.php'); ?>
+<?php include(__DIR__ . '/../includes/footer.php'); ?>

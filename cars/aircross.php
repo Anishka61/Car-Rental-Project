@@ -3,7 +3,7 @@ $car_slug = 'aircross';
 $page_title = 'Aircross' . ' - citroen - CaroCrate';
 $additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/citroen.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/citroen.js'];
-include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
+include __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- Original content from aircross.html -->
@@ -42,4 +42,4 @@ include '/home/baby/workflow/projects/car_node/php_project/includes/header.php';
         </div>
     </div>
     <!-- Footer will be loaded here -->
-<?php include('/home/baby/workflow/projects/car_node/php_project/includes/footer.php'); ?>
+<?php include(__DIR__ . '/../includes/footer.php'); ?>

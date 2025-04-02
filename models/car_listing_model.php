@@ -9,24 +9,27 @@ class CarListingModel {
         $this->db = new Database();
     }
 
-    public function create($user_id, $make, $model, $year, $mileage, $price, $contact, $description = null) {
+    public function create($user_id, $make, $model, $year, $mileage, $price, $contact, $description , $engine, $transmission,$fuel_type,$color,$seats = null) {
+        try{
         $query = "INSERT INTO car_listings 
-                 (user_id, make, model, year, mileage, price, contact, description) 
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        $params = [$user_id, $make, $model, $year, $mileage, $price, $contact, $description];
+                 (user_id, make, model, year, mileage, price, contact, description, engine, transmission, fuel_type, color, seats) 
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $params = [$user_id, $make, $model, $year, $mileage, $price, $contact, $description, $engine, $transmission,$fuel_type,$color,$seats];
 
         return $this->db->execute($query, $params) ? $this->db->lastInsertId() : false;
+        }catch (Exception $e) {
+            echo "Error: " . $e->getMessage();
+            
+        }
     }
 
    public function getAll($page = 1, $limit = 12, $filters = []) {
-       $offset = ($page - 1) * $limit;
-  // Force integers
+    $offset = ($page - 1) * $limit;
     $limit = (int)$limit;
     $offset = (int)$offset;
     $where = [];
     $params = [];
 
-    // Build WHERE clause
     if (!empty($filters['make'])) {
         $where[] = "make = ?";
         $params[] = $filters['make'];

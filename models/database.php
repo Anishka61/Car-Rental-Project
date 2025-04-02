@@ -1,27 +1,39 @@
 <?php
 class Database {
     private PDO $conn;  // Explicitly declare the property
-    
-    private string $host = '127.0.0.1';
-    private string $db_name = 'carocrate';
-    private string $username = 'car_user';
-    private string $password = 'car_pass';
-    private string $port = '3306';
+
 
     public function __construct() {
+        // Load environment variables with defaults
+        $host = $_ENV['DB_HOST'] ?? 'db'; // 'db' matches docker-compose service name
+        $db_name = $_ENV['DB_NAME'] ?? 'carocrate';
+        $username = $_ENV['DB_USER'] ?? 'car_user';
+        $password = $_ENV['DB_PASS'] ?? 'car_pass';
+        $port = $_ENV['DB_PORT'] ?? '3306';
+
+        // Verify we have all required values
+        if (empty($host) || empty($db_name) || empty($username)) {
+            throw new Exception("Missing required database configuration");
+        }
+
+        $dsn = "mysql:host=$host;port=$port;dbname=$db_name;charset=utf8mb4";
+
         try {
             $this->conn = new PDO(
-                "mysql:host={$this->host};port={$this->port};dbname={$this->db_name}", 
-                $this->username, 
-                $this->password
+                $dsn,
+                $username,
+                $password,
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES => false
+                ]
             );
-            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch(PDOException $e) {
-            error_log("Connection failed: " . $e->getMessage());
-            throw $e;  // Re-throw the exception
+            error_log("Database connection failed: " . $e->getMessage());
+            throw new Exception("Database connection failed. Please try again later.");
         }
     }
-
     public function query($sql, $params = []) {
         try {
             $stmt = $this->conn->prepare($sql);

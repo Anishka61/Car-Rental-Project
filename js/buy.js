@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Other specs that might be different
         const engine = isUserListing ? 'Contact seller for details' : car.engine;
         const transmission = isUserListing ? 'Contact seller for details' : car.transmission;
-        const fuelType = isUserListing ? 'Contact seller for details' : car.fuelType;
+        const fuelType = car.fuel_type;
         const seatingCapacity = isUserListing ? 'Contact seller for details' : car.seatingCapacity;
         const color = isUserListing ? 'Contact seller for details' : car.color;
 
@@ -155,6 +155,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       const car = await response.json();
+      console.log(car)
 
       // Use consistent property names
       const brand = car.make;
@@ -199,8 +200,8 @@ document.addEventListener('DOMContentLoaded', function() {
           <p><strong>Engine:</strong> ${car.engine}</p>
           <p><strong>Mileage:</strong> ${car.mileage} kmpl</p>
           <p><strong>Transmission:</strong> ${car.transmission}</p>
-          <p><strong>Fuel Type:</strong> ${car.fuelType}</p>
-          <p><strong>Seats:</strong> ${car.seatingCapacity}</p>
+          <p><strong>Fuel Type:</strong> ${car.fuel_type != undefined ? car.fuel_type : 'Petrol'}</p>
+          <p><strong>Seats:</strong> ${car.seats}</p>
           <p><strong>Color:</strong> ${car.color}</p>
           <p><strong>Year:</strong> ${car.year}</p>
           <p><strong>Description:</strong> ${car.description.substring(0, 150)}...</p>
@@ -220,10 +221,6 @@ document.addEventListener('DOMContentLoaded', function() {
         // Update action buttons
         document.getElementById('view-details-btn').href = `/car-detail.php?id=${car.id}`;
         document.getElementById('contact-seller-btn').style.display = 'inline-block';
-        document.getElementById('contact-seller-btn').textContent = 'Contact Dealer';
-        document.getElementById('contact-seller-btn').onclick = () => {
-          window.location.href = `/contact.html?car=${car._id}`;
-        };
       }
 
       modal.style.display = 'flex';

@@ -76,6 +76,31 @@ include 'includes/header.php';
         </div>
 
         <div class="form-group">
+            <label for="engine"><i class="fas fa-cogs"></i> Engine:</label>
+            <input type="text" id="engine" name="engine" required>
+        </div>
+
+        <div class="form-group">
+            <label for="transmission"><i class="fa-solid fa-car-side"></i> Transmission:</label>
+            <input type="text" id="transmission" name="transmission" required>
+        </div>
+
+        <div class="form-group">
+            <label for="fuel_type"><i class="fa-solid fa-droplet"></i> Fuel Type:</label>
+            <input type="text" id="fuel_type" name="fuel_type" required>
+        </div>
+
+        <div class="form-group">
+            <label for="color"><i class="fa-solid fa-pallet"></i> Color:</label>
+            <input type="text" id="color" name="color" required>
+        </div>
+
+        <div class="form-group">
+            <label for="seats"><i class="fa-solid fa-chair"></i> Seats:</label>
+            <input type="number" id="seats" name="seats" required>
+        </div>
+
+        <div class="form-group">
             <label><i class="fas fa-cogs"></i> Car Features:</label>
             <div class="features-grid">
                 <label><input type="checkbox" name="features[]" value="Air Conditioning"> Air Conditioning</label>

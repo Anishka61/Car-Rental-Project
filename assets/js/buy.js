@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
+
   const carList = document.getElementById('car-list');
   const loading = document.getElementById('loading');
   const modal = document.getElementById('car-modal');
@@ -16,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Load cars from API
   async function loadCars(page = 1) {
+    console.log("asdsasdf")
     try {
       loading.style.display = 'block';
       carList.innerHTML = '';
@@ -47,19 +49,16 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       // Fetch both dealer cars and user listings
-      const carResponse = await fetch(`/api/cars?${queryString}`);
-      const userListingsResponse = await fetch(`/api/cars/sell?${queryString}`);
-
-      if (!carResponse.ok || !userListingsResponse.ok) {
+      // Use:
+      const carResponse = await fetch(`/controllers/car_listing_controller.php?action=list&${queryString}`);
+      if (!carResponse.ok) {
         throw new Error('Failed to load cars');
       }
 
       const carData = await carResponse.json();
-      const userListingsData = await userListingsResponse.json();
 
       // Combine both data sets (only active user listings)
-      const activeUserListings = userListingsData.listings.filter(listing => listing.status === 'active');
-      const totalCars = [...carData.cars, ...activeUserListings];
+      const totalCars = carData.data
 
       loading.style.display = 'none';
 
@@ -71,18 +70,15 @@ document.addEventListener('DOMContentLoaded', function() {
       // Display cars in the UI
       totalCars.forEach(car => {
         // Determine if it's a dealer car or user listing
-        const isUserListing = car.owner !== undefined;
+        const isUserListing = false;
 
         // Get appropriate image URL
-        const imageUrl = car.images && car.images.length > 0
-          ? car.images[0]
-          : '/images/car-placeholder.jpg';
-
+        const imageUrl = car.primary_image
         const carDiv = document.createElement('div');
         carDiv.classList.add('car-item');
 
         // Extract car details (different structure for dealer cars vs user listings)
-        const brand = isUserListing ? car.make : car.brand;
+        const brand = car.make;
         const model = car.model;
         const year = car.year;
         const price = car.price;
@@ -91,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Other specs that might be different
         const engine = isUserListing ? 'Contact seller for details' : car.engine;
         const transmission = isUserListing ? 'Contact seller for details' : car.transmission;
-        const fuelType = isUserListing ? 'Contact seller for details' : car.fuelType;
+        const fuelType = car.fuel_type;
         const seatingCapacity = isUserListing ? 'Contact seller for details' : car.seatingCapacity;
         const color = isUserListing ? 'Contact seller for details' : car.color;
 
@@ -106,14 +102,14 @@ document.addEventListener('DOMContentLoaded', function() {
             <p><strong>Transmission:</strong> ${transmission}</p>
             <p><strong>Fuel Type:</strong> ${fuelType}</p>
           </div>
-          <button onclick="showCarDetails('${car._id}', ${isUserListing})">View Details</button>
+          <button onclick="showCarDetails('${car.id}', ${isUserListing})">View Details</button>
         `;
 
         carList.appendChild(carDiv);
       });
 
       // Set up pagination
-      const totalPages = Math.max(carData.pages, userListingsData.pages);
+      const totalPages = carData.page
       if (totalPages > 1) {
         // Previous button
         const prevButton = document.createElement('button');
@@ -151,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Show car details in modal
   window.showCarDetails = async function(carId, isUserListing) {
     try {
-      const endpoint = isUserListing ? `/api/cars/sell/${carId}` : `/api/cars/${carId}`;
+      const endpoint = `/controllers/car_listing_controller.php?action=get&id=${carId}`;
       const response = await fetch(endpoint);
 
       if (!response.ok) {
@@ -159,18 +155,19 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       const car = await response.json();
+      console.log(car)
 
-      // Determine if it's a dealer car or user listing
-      const brand = isUserListing ? car.make : car.brand;
+      // Use consistent property names
+      const brand = car.make;
       const model = car.model;
       const imageUrl = car.images && car.images.length > 0
         ? car.images[0]
         : '/images/car-placeholder.jpg';
 
+      // Update modal display
       document.getElementById('modal-title').innerText = `${brand} ${model} (${car.year})`;
       document.getElementById('modal-image').src = imageUrl;
       document.getElementById('modal-price').innerText = `₹${car.price.toLocaleString()}`;
-
       const modalSpecs = document.getElementById('modal-specifications');
 
       if (isUserListing) {
@@ -192,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Update action buttons
-        document.getElementById('view-details-btn').href = `/car-detail.html?id=${car._id}&type=user`;
+        document.getElementById('view-details-btn').href = `/car-detail.php?id=${car.id}`;
         document.getElementById('contact-seller-btn').style.display = 'inline-block';
         document.getElementById('contact-seller-btn').onclick = () => {
           window.location.href = `mailto:?subject=Inquiry about ${brand} ${model}&body=Hello,%0D%0A%0D%0AI am interested in your ${brand} ${model} (${car.year}) listed on CaroCrate.%0D%0A%0D%0APlease contact me for further discussion.%0D%0A%0D%0AThank you.`;
@@ -203,8 +200,8 @@ document.addEventListener('DOMContentLoaded', function() {
           <p><strong>Engine:</strong> ${car.engine}</p>
           <p><strong>Mileage:</strong> ${car.mileage} kmpl</p>
           <p><strong>Transmission:</strong> ${car.transmission}</p>
-          <p><strong>Fuel Type:</strong> ${car.fuelType}</p>
-          <p><strong>Seats:</strong> ${car.seatingCapacity}</p>
+          <p><strong>Fuel Type:</strong> ${car.fuel_type != undefined ? car.fuel_type : 'Petrol'}</p>
+          <p><strong>Seats:</strong> ${car.seats}</p>
           <p><strong>Color:</strong> ${car.color}</p>
           <p><strong>Year:</strong> ${car.year}</p>
           <p><strong>Description:</strong> ${car.description.substring(0, 150)}...</p>
@@ -222,12 +219,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Update action buttons
-        document.getElementById('view-details-btn').href = `/car-detail.html?id=${car._id}&type=dealer`;
+        document.getElementById('view-details-btn').href = `/car-detail.php?id=${car.id}`;
         document.getElementById('contact-seller-btn').style.display = 'inline-block';
-        document.getElementById('contact-seller-btn').textContent = 'Contact Dealer';
-        document.getElementById('contact-seller-btn').onclick = () => {
-          window.location.href = `/contact.html?car=${car._id}`;
-        };
       }
 
       modal.style.display = 'flex';
@@ -250,12 +243,15 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   // Search functionality
-  searchBtn.addEventListener('click', () => {
+  searchBtn.addEventListener('click', (e) => {
+    e.preventDefault()
+    console.log("sasdf")
     loadCars(1); // Reset to first page when searching
   });
 
   searchInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
+      e.preventDefault();
       loadCars(1); // Reset to first page when searching
     }
   });

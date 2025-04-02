@@ -5,28 +5,36 @@ services:
       - "8000:80"
     volumes:
       - .:/var/www/html
+      - ./uploads:/var/www/html/uploads
     depends_on:
-      - db
+       db:
+         condition: service_healthy
     environment:
       - DB_HOST=db
       - DB_NAME=carocrate
       - DB_USER=car_user
       - DB_PASS=car_pass
       - DB_PORT=3306
-
+    # Add this to ensure proper permissions on the uploads directory
+    user: "www-data:www-data"
   db:
     image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_DATABASE: carocrate
+      MYSQL_USER: car_user
+      MYSQL_PASSWORD: car_pass
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "car_user", "-pcar_pass"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
     ports:
       - "3306:3306"
-    environment:
-      - MYSQL_ROOT_PASSWORD=root_pass
-      - MYSQL_DATABASE=carocrate
-      - MYSQL_USER=car_user
-      - MYSQL_PASSWORD=car_pass
     volumes:
+      - ./uploads:/var/www/html/uploads
       - mysql_data:/var/lib/mysql
       - ./sql-scripts:/docker-entrypoint-initdb.d
-
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     ports:
@@ -37,6 +45,5 @@ services:
       - PMA_PASSWORD=car_pass
     depends_on:
       - db
-
 volumes:
   mysql_data:

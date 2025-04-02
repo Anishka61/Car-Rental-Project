@@ -20,7 +20,7 @@ session_start();
 </head>
 <body>
     <header>
-        <a href="/" class="logo"><img src="/assets/images/jeep.png" alt="Logo"></a>
+        <a href="/" class="logo"><img src="/images/jeep.png" alt="Logo"></a>
         <div class="bx bx-menu" id="menu-icon"></div> 
 
         <ul class="navbar">
