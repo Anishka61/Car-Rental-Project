@@ -1,7 +1,7 @@
 <?php
 $brand_slug = 'mahindra';
 $page_title = ucfirst('mahindra') . ' - CaroCrate';
-$additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/mahindra.css'];
+$additional_css = [ '/css/company_logo.css', '/css/custom.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/mahindra.js', '/js/filter.js'];
 include __DIR__ . '/../includes/header.php';
 ?>
@@ -17,7 +17,7 @@ include __DIR__ . '/../includes/header.php';
     </div>
 
     <!-- Filter Section -->
-    <section id="filters">
+    <section id="filters" style="">
         <h2>Filter by:</h2>
         <div class="filter-options">
             <select id="type-filter">
@@ -143,7 +143,44 @@ include __DIR__ . '/../includes/header.php';
 
     <!-- Footer -->
         </div>
+
     </div>
 
     <!-- Footer will be loaded here -->
 <?php include(__DIR__ . '/../includes/footer.php'); ?>
+
+<style>
+#filters {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#filters h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.filter-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.filter-options select {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+}
+
+.filter-options select:hover {
+    border-color: #fe5b3d;
+}
+</style>
+

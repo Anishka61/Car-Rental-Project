@@ -8,7 +8,7 @@ include 'includes/header.php';
 
     <!-- Header will be loaded here -->
     <!-- Car Models Section -->
-    <section id="car-models" class="car-models">
+    <section id="car-models" class="car-models" style="margin-top: 100px;">
         <h1>TOP CAR BRANDS</h1>
         <p>Explore our collection and find the best deals on cars from top brands.</p>
         <div class="car-grid" id="car-grid">
