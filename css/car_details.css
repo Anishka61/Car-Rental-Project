@@ -1,0 +1,260 @@
+/* General Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: white;
+    color: #333;
+}
+
+/* Navbar */
+header {
+    background: linear-gradient(to top right, #fe5b3d, #ffac38);
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.navbar .logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    align-items: center;
+}
+
+.navbar .menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+}
+
+.navbar .menu a:hover {
+    text-decoration: underline;
+}
+
+/* Car Image Section */
+.car-image img {
+    width: 40%;  /* Full width of the page */
+    height: 400px;
+    max-height: 400px; /* Set max height to maintain aspect ratio */
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Main Content */
+.car-info {
+    margin: 40px 20px;
+}
+
+.basic-info h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.basic-info h2 {
+    font-size: 24px;
+    color: #ff6600; /* Orange color */
+    margin-bottom: 20px;
+}
+
+.basic-info p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.basic-info ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.basic-info ul li {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.model-selection {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.model-selection button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-right: 10px;
+    background-color: #ff6600; /* Orange color */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.model-selection button:hover {
+    background-color: #e65c00; /* Darker shade of orange */
+}
+
+.model-info {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f9f9f9; /* Light grey for contrast */
+    border-radius: 8px;
+}
+
+.model-info h3 {
+    font-size: 24px;
+    color: #ff6600; /* Orange color */
+    margin-bottom: 10px;
+}
+
+.model-info p {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.model-info ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.model-info ul li {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.model-info img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+}
+
+.hero-text {
+    max-width: 50%;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.hero-text p {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.basic-info p {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+.hero-image {
+    max-width: 45%;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Car Comparison Section */
+.car-comparison {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.car-comparison h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.model-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 280px;
+    padding: 20px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.card ul {
+    list-style-type: none;
+}
+
+.card ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.card ul li i {
+    color: #ff6600;
+    margin-right: 10px;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(to top right, #fe5b3d, #ffac38);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}

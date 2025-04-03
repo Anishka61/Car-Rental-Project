@@ -1,45 +1,199 @@
 <?php
 $car_slug = 'kwid';
 $page_title = 'Kwid' . ' - renault - CaroCrate';
-$additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/renault.css'];
+$additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/car_details.css', '/css/brands/renault.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/renault.js'];
 include __DIR__ . '/../includes/header.php';
-?>
+?><!--?php
+$car_slug = 'kwid';
+$page_title = 'Kwid' . ' - renault - CaroCrate';
+$additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/car_details.css', '/css/brands/renault.css'];
+$additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/renault.js'];
+include __DIR__ . '/../includes/header.php';
+?--><!-- Original content from kwid.html --><html><head></head><body><div id="brand-content">
 
-<!-- Original content from kwid.html -->
-    <div class="brand-container">
-        <div class="brand-header">
-            <h1>Renault</h1>
-        </div>
+
+
+
+<section class="car-info">
+    <!-- Car Image Section -->
+    <div class="car-image">
+        <img src="/images/kwid.jpg" alt="Car Image">
+    </div>
+
+    <!-- Basic Car Information -->
+    <div class="basic-info">
+        <h1 id="car-name">RENAULT KWID</h1>
+        <h2 id="car-price">Rs.4.70 - 6.45 Lakh</h2>
+        <p id="car-description">The Renault Kwid is an entry-level hatchback with a rugged SUV-inspired design.
+        Powered by a 1-litre petrol engine, it offers both manual and automatic transmission options.
+        Despite its affordable price, the Kwid gets a lot of comfort features and decent amount of safety tech, 
+        making it a practical choice for those seeking a compact and efficient vehicle.</p><br><br>
         
-        <!-- Original brand content will go here -->
-        <div id="brand-content">
-            
-    <div class="car-details">
-        <h2>KWID</h2>
-        <div class="car-images">
-            <img src="/images/kwid.jpg" alt="KWID" class="main-image">
-        </div>
-        <div class="car-info">
-            <h3>About KWID</h3>
-            <p>The Jaguar F-PACE is a luxury performance SUV combining sleek design, advanced technology, and dynamic driving capabilities.</p>
-            
-            <h3>Specifications</h3>
-            <ul>
-                <li><strong>Type:</strong> SUV</li>
-                <li><strong>Engine:</strong> TBD</li>
-                <li><strong>Power:</strong> TBD</li>
-                <li><strong>Torque:</strong> TBD</li>
-                <li><strong>Transmission:</strong> TBD</li>
-                <li><strong>Dimensions:</strong> TBD</li>
-                <li><strong>Features:</strong> TBD</li>
-            </ul>
-            
-            <h3>Price Range</h3>
-            <p>Category: high</p>
-        </div>
+        <h3>Basic Specifications:</h3>
+        <ul id="basic-specifications">
+            <li><strong>Engine:</strong>999 cc</li>
+            <li><strong>Power:</strong> 67.06 bhp</li>
+            <li><strong>Fuel Type:</strong> Petrol</li>
+            <li><strong>Transmission:</strong> Manual / Automatic</li>
+            <li><strong>Mileage:</strong>21.46 - 22.3 kmpl</li>
+            <li><strong>Torque:</strong> 91 Nm</li>
+        </ul>
     </div>
+
+    <section class="car-comparison">
+        <h2>Compare Car Models</h2>
+        <div class="model-cards">
+            <div class="card">
+                <h3>KWID 1.0 RXE</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Manual </li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 4.70 Lakh </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID RXL Opt Night And Day Edition</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Manual</li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 5 Lakh</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID 1.0 RXL Opt</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Manual</li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 5 Lakh </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID 1.0 RXL Opt AMT</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Automatic</li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 5.45 Lakh</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID 1.0 RXT</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Manual</li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong> Rs 5.50 Lakh</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID CLIMBER</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Manual</li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 5.88 Lakh </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID 1.0 RXT AMT</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Automatic</li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 5.95 Lakh* </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID CLIMBER DT</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Manual</li>
+                    <li><strong>Mileage:</strong>21.46 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 6 Lakh </li>
+                </ul>
+            </div>
+            <div class="card">    
+                <h3>KWID CLIMBER AMT</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong>Automatic</li>
+                    <li><strong>Mileage:</strong>22.3 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 6.33 Lakh </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>KWID CLIMBER DT AMT</h3>
+                <ul>
+                    <li><strong>Engine:</strong>999 cc</li>
+                    <li><strong>Power:</strong> 67.06 bhp</li>
+                    <li><strong>Fuel Type:</strong> Petrol</li>
+                    <li><strong>Transmission:</strong> Automatic</li>
+                    <li><strong>Mileage:</strong>22.3 kmpl</li>
+                    <li><strong>Torque:</strong> 91 Nm</li>
+                    <li><strong>Price:</strong>Rs 6.45 Lakh </li>
+                </ul>
+            </div>
         </div>
+    </section>
+    
+    <div class="basic-info">
+        
+        <h3>Features:</h3>
+        <ul id="basic-specifications">
+            ★ Sporty design with a sleek, aerodynamic profile.<br>
+            ★ Fuel-efficient engine (petrol and diesel options).<br>
+            ★ Touchscreen infotainment system with Apple CarPlay/Android Auto.<br>
+            ★ Automatic climate control (higher variants).<br>
+            ★ Steering-mounted controls for audio and cruise control.<br>
+            ★ Dual airbags and ABS with EBD for safety.<br>
+            ★ Rear parking sensors and reverse camera (higher variants).<br>
+            ★ Compact size for easy city driving.<br>
+            ★ Keyless entry and push-button start (higher variants).<br>
+            ★ LED headlights (in higher variants) for better visibility.<br>
+            ★ Spacious cabin with comfortable seating for 5 passengers.<br>
+            ★ Excellent mileage and smooth driving performance.
+        </ul>
     </div>
-    <!-- Footer will be loaded here -->
-<?php include(__DIR__ . '/../includes/footer.php'); ?>
+</section>
+
+
+
+
+<script src="kwid.js"></script>
+
+
+
+</div>
+<!-- Footer will be loaded here -->
+<!--?php include(__DIR__ . '/../includes/footer.php'); ?--></body></html>

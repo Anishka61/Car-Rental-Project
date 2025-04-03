@@ -41,15 +41,7 @@ include __DIR__ . '/../includes/header.php';
         <h2>Our Car Models</h2>
         <div class="car-grid" id="car-grid">
             
-            <!-- Car Model 1 -->
-            <div class="car-model" data-type="SUV" data-price="high">
-                <a href="/cars/xuv3oo.php">
-                <img src="/images/xuv300.jpg" alt="Model S">
-                </a>
-                <h3>XUV 3OO</h3>
-                <p>The Jaguar F-PACE is a luxury performance SUV combining sleek design, advanced technology, and dynamic driving capabilities.</p>
-            </div>
-
+           
             <!-- Car Model 2 -->
             <div class="car-model" data-type="SUV" data-price="high">
                 <a href="/cars/bolero.php">

@@ -16,20 +16,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         // Collect filters
         $filters = [];
         
-        if (!empty($_GET['brand'])) {
-            $filters['brand'] = $_GET['brand'];
+        if (!empty($_GET['make'])) {
+            $filters['make'] = $_GET['make'];
         }
         
         if (!empty($_GET['type'])) {
             $filters['type'] = $_GET['type'];
         }
         
-        if (!empty($_GET['min_price'])) {
-            $filters['min_price'] = (float)$_GET['min_price'];
+        if (!empty($_GET['minPrice'])) {
+            $filters['min_price'] = (float)$_GET['minPrice'];
         }
         
-        if (!empty($_GET['max_price'])) {
-            $filters['max_price'] = (float)$_GET['max_price'];
+        if (!empty($_GET['maxPrice'])) {
+            $filters['max_price'] = (float)$_GET['maxPrice'];
         }
         
         if (!empty($_GET['keyword'])) {

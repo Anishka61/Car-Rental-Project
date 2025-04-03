@@ -4,10 +4,13 @@ $page_title = 'Urus' . ' - rolls-royce - CaroCrate';
 $additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/rolls-royce.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/rolls-royce.js'];
 include __DIR__ . '/../includes/header.php';
-?>
-
-<!-- Original content from urus.html -->
-    <div class="brand-container">
+?><!--?php
+$car_slug = 'urus';
+$page_title = 'Urus' . ' - rolls-royce - CaroCrate';
+$additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/rolls-royce.css'];
+$additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/rolls-royce.js'];
+include __DIR__ . '/../includes/header.php';
+?--><!-- Original content from urus.html --><html><head></head><body><div class="brand-container">
         <div class="brand-header">
             <h1>Audi</h1>
         </div>
@@ -18,7 +21,7 @@ include __DIR__ . '/../includes/header.php';
     <div class="car-details">
         <h2>Audi S5 Sportback</h2>
         <div class="car-images">
-            <img src="/images/S5Sportback.jpg" alt="Audi S5 Sportback" class="main-image">
+            <img src="/images/Phantom.jpg" alt="Audi S5 Sportback" class="main-image">
         </div>
         <div class="car-info">
             <h3>About Audi S5 Sportback</h3>
@@ -42,4 +45,5 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </div>
     <!-- Footer will be loaded here -->
-<?php include(__DIR__ . '/../includes/footer.php'); ?>
+<!--?php include(__DIR__ . '/../includes/footer.php'); ?-->
+</body></html>

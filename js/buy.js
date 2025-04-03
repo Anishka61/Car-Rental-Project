@@ -36,11 +36,11 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       if (brand) {
-        queryString += `&brand=${encodeURIComponent(brand)}`;
+        queryString += `&make=${encodeURIComponent(brand)}`;
       }
 
       if (fuelType) {
-        queryString += `&fuelType=${encodeURIComponent(fuelType)}`;
+        queryString += `&fuel_type=${encodeURIComponent(fuelType)}`;
       }
 
       if (priceRange) {

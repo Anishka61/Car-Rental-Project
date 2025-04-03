@@ -33,14 +33,13 @@ if ($isApiRequest) {
     // API route: /api/cars
     elseif (count($parts) >= 2 && $parts[1] === 'cars') {
         $_GET['action'] = 'list';
-        // Map query parameters
         $_GET['page'] = $_GET['page'] ?? 1;
         $_GET['limit'] = $_GET['limit'] ?? 12;
         $_GET['make'] = $_GET['brand'] ?? null;
-        $_GET['min_price'] = $_GET['min_price'] ?? null;
-        $_GET['max_price'] = $_GET['max_price'] ?? null;
+        $_GET['minPrice'] = $_GET['minPrice'] ?? null;
+        $_GET['maxPrice'] = $_GET['maxPrice'] ?? null;
         $_GET['keyword'] = $_GET['keyword'] ?? null;
-        $_GET['type'] = $_GET['type'] ?? null;
+        $_GET['fuelType'] = $_GET['fuelType'] ?? null;
     }
 }
 
@@ -199,9 +198,10 @@ if ($action === 'list') {
         
         $filters = [
             'make' => $_GET['make'] ?? null,
-            'min_price' => $_GET['min_price'] ?? null,
-            'max_price' => $_GET['max_price'] ?? null,
-            'keyword' => $_GET['keyword'] ?? null
+            'max_price' => $_GET['maxPrice'] ?? null,
+            'min_price' => $_GET['minPrice'] ?? null,
+            'keyword' => $_GET['keyword'] ?? null,
+            'type'=> $_GET['fuelType']??null,
         ];
         
         $car_listing_model = new CarListingModel();

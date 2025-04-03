@@ -34,7 +34,12 @@ class CarListingModel {
         $where[] = "make = ?";
         $params[] = $filters['make'];
     }
-    
+
+    if (!empty($filters['type'])) {
+        $where[] = "fuel_type = ?";
+        $params[] = $filters['type'];
+    }
+
     if (!empty($filters['keyword'])) {
         $where[] = "(make LIKE ? OR model LIKE ? OR description LIKE ?)";
         $keyword = "%{$filters['keyword']}%";

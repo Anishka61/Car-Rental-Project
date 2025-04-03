@@ -4,10 +4,13 @@ $page_title = 'X Trail.Html' . ' - nissan - CaroCrate';
 $additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/nissan.css'];
 $additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/nissan.js'];
 include __DIR__ . '/../includes/header.php';
-?>
-
-<!-- Original content from x-trail.html.html -->
-    <div class="brand-container">
+?><!--?php
+$car_slug = 'x-trail.html';
+$page_title = 'X Trail.Html' . ' - nissan - CaroCrate';
+$additional_css = ['/css/car_website.css', '/css/company_logo.css', '/css/custom.css', '/css/brands/nissan.css'];
+$additional_js = ['/js/car_website.js', '/js/auth.js', '/js/brands/nissan.js'];
+include __DIR__ . '/../includes/header.php';
+?--><!-- Original content from x-trail.html.html --><html><head></head><body><div class="brand-container">
         <div class="brand-header">
             <h1>Nissan</h1>
         </div>
@@ -42,4 +45,5 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </div>
     <!-- Footer will be loaded here -->
-<?php include(__DIR__ . '/../includes/footer.php'); ?>
+<!--?php include(__DIR__ . '/../includes/footer.php'); ?-->
+</body></html>

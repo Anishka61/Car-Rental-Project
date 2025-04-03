@@ -26,6 +26,7 @@ session_start();
         <ul class="navbar">
             <li><a href="/">Home</a></li>
             <li><a href="/info.php">Info</a></li>
+            <li><a href="#about">About us</a></li>
             <li><a href="/buy.php">Buy</a></li>
             <li><a href="/sell.php">Sell</a></li>
         </ul>

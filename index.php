@@ -31,7 +31,7 @@ include 'includes/header.php';
             created a platform that combines comprehensive car information with a user-friendly marketplace. Our goal is to empower you with 
             the knowledge and tools you need to make confident decisions, whether you’re a first-time buyer, a seasoned car enthusiast, or someone
             looking to sell their vehicle.</p>
-            <a href="aboutus.html" class="btn">Learn More</a>
+            <a href="about.php" class="btn">Learn More</a>
         </div>
     </div>
 </section>
